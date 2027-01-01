@@ -157,12 +157,12 @@ def containers_page(win) -> QWidget:
     return ContainersPage(win)
 
 
-def appearance_page(win) -> QWidget:
-    c = Card("Theme")
+def configuration_page(win) -> QWidget:
+    c = Card("Appearance")
     c.add(hbox(label("Mode", "muted"), ThemeToggle(), stretch_end=True))
     c.add(hbox(label("Accent", "muted"), AccentPicker(), stretch_end=True))
     c.add(label("Mode and accent are saved and restored at the next start. Ctrl+T toggles dark/light.", "muted", True))
-    return page([c], [], "Appearance", "Dark / light theme and accent colour.")
+    return page([c], [], "Configuration", "Application settings.")
 
 
-PAGES = (("Containers", "box", containers_page), ("Look", "drop", appearance_page))
+PAGES = (("Containers", "box", containers_page), ("Configuration", "gear", configuration_page))

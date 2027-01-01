@@ -368,6 +368,14 @@ def _home(p, c): _poly(p, [(3, 11), (12, 3), (21, 11)]); _poly(p, [(5, 10), (5, 
 def _list(p, c): _poly(p, [(8, 6), (20, 6)]); _poly(p, [(8, 12), (20, 12)]); _poly(p, [(8, 18), (20, 18)]); _poly(p, [(4, 6), (4.2, 6)]); _poly(p, [(4, 12), (4.2, 12)]); _poly(p, [(4, 18), (4.2, 18)])
 def _box(p, c): _poly(p, [(3, 8), (12, 3), (21, 8), (21, 17), (12, 22), (3, 17)], True); _poly(p, [(3, 8), (12, 13), (21, 8)]); _poly(p, [(12, 13), (12, 22)])
 def _chat(p, c): _poly(p, [(4, 5), (20, 5), (20, 16), (11, 16), (7, 20), (7, 16), (4, 16)], True)
+def _gear(p, c):
+    pts = []
+    for i in range(8):                                       # 8 teeth: two points on the tip, two in the gap
+        a = i * math.pi / 4
+        for da, r in ((-0.22, 7.2), (-0.14, 9.6), (0.14, 9.6), (0.22, 7.2)):
+            pts.append((12 + r * math.cos(a + da), 12 + r * math.sin(a + da)))
+    _poly(p, pts, True)
+    p.drawEllipse(QPointF(12, 12), 3, 3)
 def _sun(p, c):
     p.drawEllipse(QPointF(12, 12), 4, 4)
     for i in range(8):
@@ -395,7 +403,7 @@ def _shutter(p, c):
 
 _FUNCS = {n[1:]: f for n, f in globals().items() if n.startswith("_") and callable(f) and n[1:] in (
     "play stop minus plus camera target clock folder plug grid layers save reload sliders bars search close check info warn "
-    "chev home list box chat sun moon drop eye wifi shutter").split()}
+    "chev home list box chat sun moon drop eye wifi shutter gear").split()}
 ICON_NAMES = tuple(_FUNCS)
 
 

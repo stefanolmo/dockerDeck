@@ -99,3 +99,9 @@ def test_delete_keeps_shared_volume(app, win):
 def test_failed_command_stops_the_chain(app, win):
     win.controller.run_steps([["docker", "start", "nope"], ["docker", "start", "cache"]], "ok"); idle(app, win)
     assert "[exit code 1]" in log(win) and "$ docker start cache" not in log(win)
+
+
+def test_configuration_entry_in_the_sidebar(app, win):
+    b = win.nav_group.button(1)
+    assert b.text() == "Configuration" and not b.icon().isNull()
+    assert b.fontMetrics().horizontalAdvance(b.text()) <= b.width() - 7        # padding + left border: not clipped
