@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=dockerDeck
+GenericName=Docker container manager
+GenericName[it]=Gestore di container Docker
+Comment=Start, stop and delete Docker containers
+Comment[it]=Avvia, ferma ed elimina container Docker
+Exec=@EXEC@
+Icon=@ICON@
+Terminal=false
+Categories=Development;System;
+StartupWMClass=dockerdeck
